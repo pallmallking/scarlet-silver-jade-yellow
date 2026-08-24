@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "The White Boat",
+      "hasCanvas": true,
+      "bodyTextLen": 247,
+      "bodyTextHash": "4718b3ae1015b7075023e908ea1036135745be59990a235e4cc7796d076b2ad9",
+      "bodyTextPrefix": "A FIRST-CENTURY LEGEND The White Boat After the days in Jerusale",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "The White Boat",
+      "hasCanvas": true,
+      "bodyTextLen": 247,
+      "bodyTextHash": "4718b3ae1015b7075023e908ea1036135745be59990a235e4cc7796d076b2ad9",
+      "bodyTextPrefix": "A FIRST-CENTURY LEGEND The White Boat After the days in Jerusale",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

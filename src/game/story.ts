@@ -1,0 +1,252 @@
+import type { DialogueLine } from "./types";
+
+export const DIALOGUE: Record<string, DialogueLine> = {
+  "mary-open": {
+    speaker: "Mary of Magdala",
+    portrait: "mary",
+    text: "The city is a snare tonight. If we stay, more will be taken. Lazarus sent word: a boat waits at Joppa, white as bone, with no oars laid in her.",
+    next: "mary-open-2",
+  },
+  "mary-open-2": {
+    speaker: "Mary of Magdala",
+    portrait: "mary",
+    text: "I will not be left behind. Where you walk, I walk. Speak with Peter, then take the south road before the watch changes.",
+    setFlag: "maryJoined",
+    endDialogue: true,
+  },
+  peter: {
+    speaker: "Peter",
+    portrait: "disciple",
+    text: "I swore I would not run. Yet here I am, keeping the path. Forgive me. The south road is watched, but the hills still hide a man who knows how to be quiet.",
+    next: "peter-2",
+  },
+  "peter-2": {
+    speaker: "Peter",
+    portrait: "disciple",
+    text: "Martha is already in Joppa with bread. If a lamp still burns at the old drover camp, take it. Night on the water is a blind thing.",
+    setFlag: "peterTalked",
+    endDialogue: true,
+  },
+  campfire: {
+    speaker: "",
+    text: "Embers still live in the ash. Someone kept this fire against the dark, then left in haste.",
+    endDialogue: true,
+  },
+  amphora: {
+    speaker: "",
+    text: "A cracked jar. The oil is gone. Mary glances at it and says nothing.",
+    endDialogue: true,
+  },
+  roadcamp: {
+    speaker: "",
+    text: "A drover's camp, abandoned. Among the crates, a clay lamp still holds oil.",
+    give: "lamp",
+    setFlag: "hasLamp",
+    endDialogue: true,
+  },
+  "roadcamp-empty": {
+    speaker: "",
+    text: "The camp is picked clean. Only the smell of old fire remains.",
+    endDialogue: true,
+  },
+  martha: {
+    speaker: "Martha",
+    portrait: "martha",
+    text: "You came. I have been baking since the second watch. Take the loaves — the sea does not feed strangers.",
+    give: "bread",
+    setFlag: "hasBread",
+    next: "martha-2",
+  },
+  "martha-2": {
+    speaker: "Martha",
+    portrait: "martha",
+    text: "Lazarus is by the well. The sailor Maximin will not cast off without water, bread, and a lamp. He is superstitious. I find I do not blame him.",
+    endDialogue: true,
+  },
+  "martha-done": {
+    speaker: "Martha",
+    portrait: "martha",
+    text: "Go. I will follow when the house is shut. If the stories are true, Gaul has a shore that keeps the lost.",
+    endDialogue: true,
+  },
+  "martha-basket": {
+    speaker: "",
+    text: "Baskets of barley bread, still warm. Martha keeps a careful count.",
+    endDialogue: true,
+  },
+  lazarus: {
+    speaker: "Lazarus",
+    portrait: "disciple",
+    text: "I have died once. I do not mean to make a habit of it. The well is clean. Fill the skin, and do not linger near the watchman.",
+    endDialogue: true,
+  },
+  well: {
+    speaker: "",
+    text: "The well is deep and cold. You fill the waterskin to the neck.",
+    give: "water",
+    setFlag: "hasWater",
+    endDialogue: true,
+  },
+  "well-done": {
+    speaker: "",
+    text: "The well gives as it always has. You need no more water tonight.",
+    endDialogue: true,
+  },
+  maximin: {
+    speaker: "Maximin",
+    portrait: "sailor",
+    text: "They set us a boat with no oars and no sail worth the name. I should have walked inland. And yet — look at her. White as a washed bone. She wants the west.",
+    next: "maximin-2",
+  },
+  "maximin-2": {
+    speaker: "Maximin",
+    portrait: "sailor",
+    text: "Bring bread, water, and a lamp. Then we go, watch or no watch. I will not starve on a miracle.",
+    endDialogue: true,
+  },
+  "maximin-ready": {
+    speaker: "Maximin",
+    portrait: "sailor",
+    text: "Stores are aboard. The watchman still haunts the planks. Speak to him, or walk past if your peace is stronger than his orders. Then take the boat.",
+    endDialogue: true,
+  },
+  centurion: {
+    speaker: "Watchman",
+    portrait: "roman",
+    text: "Harbor is closed. Governor's word. Turn back inland, or I will put you on the stones.",
+    choices: [
+      { label: "We will pass in peace.", next: "centurion-peace" },
+      { label: "Stand aside.", next: "centurion-fight" },
+    ],
+  },
+  "centurion-peace": {
+    speaker: "Watchman",
+    portrait: "roman",
+    text: "He looks at your face a long time. The spear-butt lowers. \"I saw nothing,\" he says, and turns toward the warehouses.",
+    setFlag: "dockClear",
+    endDialogue: true,
+  },
+  "centurion-fight": {
+    speaker: "Watchman",
+    portrait: "roman",
+    text: "The spear comes up. Iron scrapes on stone.",
+    combat: "dock-roman",
+    endDialogue: true,
+  },
+  board: {
+    speaker: "Mary of Magdala",
+    portrait: "mary",
+    text: "This is the boat they spoke of. Once we leave the quay, Judea is a story behind us.",
+    next: "board-2",
+  },
+  "board-2": {
+    speaker: "Mary of Magdala",
+    portrait: "mary",
+    text: "Are the stores aboard? Bread, water, a lamp — Maximin will not move without them.",
+    endDialogue: true,
+  },
+  "board-ready": {
+    speaker: "Maximin",
+    portrait: "sailor",
+    text: "Lines in. May whatever keeps the stars keep us. West, then, into the dark.",
+    setFlag: "boarded",
+    endDialogue: true,
+  },
+  "board-blocked": {
+    speaker: "Maximin",
+    portrait: "sailor",
+    text: "Not yet. The watchman still owns this dock, and I am not a soldier.",
+    endDialogue: true,
+  },
+  "board-need": {
+    speaker: "Maximin",
+    portrait: "sailor",
+    text: "Bread, water, lamp. I can count to three even in the dark.",
+    endDialogue: true,
+  },
+  "sea-maximin": {
+    speaker: "Maximin",
+    portrait: "sailor",
+    text: "No wind worth a name, and yet she moves. I have stopped asking the hull for answers. Keep to the deck. The water wants a man who leans too far.",
+    endDialogue: true,
+  },
+  "sea-mary": {
+    speaker: "Mary of Magdala",
+    portrait: "mary",
+    text: "I dreamed a shore of pale sand and black reeds, and a cave in a dry hill. If the dream is a map, we are already on it.",
+    endDialogue: true,
+  },
+  hold: {
+    speaker: "",
+    text: "The hold smells of tar and barley. Enough for a crossing, if the crossing is kind.",
+    endDialogue: true,
+  },
+  sara: {
+    speaker: "Sara of the Shore",
+    portrait: "gaul",
+    text: "A boat with no oars, and two of you still standing. The reeds keep stranger wrecks than this. You are not the first to come west with a story.",
+    next: "sara-2",
+  },
+  "sara-2": {
+    speaker: "Sara of the Shore",
+    portrait: "gaul",
+    text: "There is a cave in the northern hill where the old ones left lamps. Walk the sand-path. Brigands use it too — they have no hymns, only knives.",
+    setFlag: "fisherTalked",
+    give: "herbs",
+    endDialogue: true,
+  },
+  "sara-done": {
+    speaker: "Sara of the Shore",
+    portrait: "gaul",
+    text: "The hill path is north. If you find the cave, you may keep it. We do not sleep there. The stone remembers too much.",
+    endDialogue: true,
+  },
+  gaulwell: {
+    speaker: "",
+    text: "Brackish water, but drinkable. A village lives by this well, quietly, as if Rome were a rumor.",
+    endDialogue: true,
+  },
+  shrine: {
+    speaker: "Mary of Magdala",
+    portrait: "mary",
+    text: "A lamp still burns. Someone kept this place before we were born, and will keep it after.",
+    endDialogue: true,
+  },
+  ending: {
+    speaker: "Jesus",
+    portrait: "jesus",
+    text: "Here is a country that does not know our names. Let that be a mercy. What was begun in Galilee is not ended by a sea.",
+    next: "ending-2",
+  },
+  "ending-2": {
+    speaker: "Mary of Magdala",
+    portrait: "mary",
+    text: "I will remain. The hill will have a woman's voice in it. If they ask who crossed, I will say: a white boat, and a man who would not leave the wounded.",
+    next: "ending-3",
+  },
+  "ending-3": {
+    speaker: "",
+    text: "So the old tales of Provence still tell it: that in the first century a company came from Judea to the Camargue, and a cave in the hill kept their lamp.",
+    setFlag: "ended",
+    endDialogue: true,
+  },
+};
+
+export const COMBAT_INTRO: Record<string, { title: string; text: string }> = {
+  "road-roman": {
+    title: "The Watch",
+    text: "A patrol steps from the olives, iron catching the little moon.",
+  },
+  "dock-roman": {
+    title: "The Harbor Guard",
+    text: "The watchman will not yield the planks.",
+  },
+  storm: {
+    title: "The Squall",
+    text: "The sea stands up. Wind takes a shape and a voice.",
+  },
+  brigands: {
+    title: "The Hill Path",
+    text: "Men with knives rise from the reeds.",
+  },
+};
